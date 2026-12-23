@@ -11,9 +11,8 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
-app.use(express.static(path.join(__dirname, "..")));
 
-// Serve frontend files from the project root
+// Serve frontend files
 app.use(express.static(path.join(__dirname, "..")));
 
 // Google Places API Search
@@ -39,7 +38,8 @@ app.post("/api/search", async (req, res) => {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    "X-Goog-Api-Key": process.env.GOOGLE_PLACES_API_KEY,
+                    "X-Goog-Api-Key":
+                        process.env.GOOGLE_PLACES_API_KEY,
                     "X-Goog-FieldMask":
                         "places.id,places.displayName,places.formattedAddress,places.nationalPhoneNumber,places.websiteUri,places.types"
                 },
@@ -56,7 +56,8 @@ app.post("/api/search", async (req, res) => {
             console.error("Google API error:", data);
 
             return res.status(response.status).json({
-                error: data.error?.message ||
+                error:
+                    data.error?.message ||
                     "Google Places API request failed."
             });
         }

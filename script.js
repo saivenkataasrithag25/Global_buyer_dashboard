@@ -817,7 +817,7 @@ async function searchBusinesses() {
   try {
 
     const response = await fetch(
-      "/api/search",,
+      "/api/search",
       {
         method: "POST",
 
